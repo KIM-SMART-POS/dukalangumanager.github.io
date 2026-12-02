@@ -1,0 +1,5627 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="theme-color"
+    content="#0f172a"
+>
+
+<title>KIM MINIMAT MANAGER</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.login-screen {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #1e293b
+        );
+}
+
+.login-card {
+    width: 100%;
+    max-width: 390px;
+
+    background: #fff;
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.30);
+}
+
+.login-logo {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: #fff;
+
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.login-title {
+    text-align: center;
+
+    font-size: 22px;
+    font-weight: 900;
+
+    margin-bottom: 5px;
+}
+
+.login-subtitle {
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    margin-bottom: 25px;
+}
+
+.login-group {
+    margin-bottom: 15px;
+}
+
+.login-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #334155;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.login-input {
+    width: 100%;
+    height: 47px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 11px;
+
+    padding: 0 13px;
+
+    outline: none;
+
+    font-size: 13px;
+}
+
+.login-input:focus {
+    border-color: #f97316;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(249,115,22,.10);
+}
+
+.login-button {
+    width: 100%;
+    height: 50px;
+
+    border: none;
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    margin-top: 5px;
+}
+
+.login-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.login-error {
+    display: none;
+
+    margin-top: 12px;
+
+    padding: 10px;
+
+    border-radius: 9px;
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.login-error.show {
+    display: block;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+    display: none;
+    min-height: 100vh;
+}
+
+.app.visible {
+    display: block;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+    height: 68px;
+
+    background: #0f172a;
+
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 28px;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+
+    box-shadow:
+        0 3px 12px
+        rgba(0,0,0,.15);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.brand-text h1 {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.brand-text span {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+    margin-top: 3px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+        0 0 8px
+        rgba(34,197,94,.8);
+}
+
+.logout-button {
+    border: 1px solid #334155;
+
+    background: transparent;
+
+    color: #cbd5e1;
+
+    border-radius: 8px;
+
+    padding: 8px 11px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #1e293b;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding: 28px 22px 50px;
+}
+
+.page-title {
+    margin-bottom: 24px;
+}
+
+.page-title h2 {
+    font-size: 27px;
+    font-weight: 800;
+
+    margin-bottom: 5px;
+}
+
+.page-title p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #fff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 3px 10px
+        rgba(15,23,42,.04);
+}
+
+.stat-label {
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: .4px;
+
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.stat-active {
+    color: #16a34a;
+}
+
+.stat-expired {
+    color: #dc2626;
+}
+
+.stat-revenue {
+    color: #ea580c;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content-grid {
+    display: grid;
+
+    grid-template-columns:
+        350px 1fr;
+
+    gap: 18px;
+
+    align-items: start;
+}
+
+.card {
+    background: #fff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(15,23,42,.05);
+}
+
+.card-header {
+    padding: 20px 21px;
+
+    border-bottom:
+        1px solid #e2e8f0;
+}
+
+.card-header h3 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.card-header p {
+    margin-top: 4px;
+
+    color: #64748b;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.form {
+    padding: 21px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #334155;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.form-input,
+.form-select {
+    width: 100%;
+    height: 46px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 11px;
+
+    padding: 0 12px;
+
+    background: #fff;
+
+    color: #0f172a;
+
+    outline: none;
+
+    font-size: 13px;
+}
+
+.form-input:focus,
+.form-select:focus {
+    border-color: #f97316;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(249,115,22,.10);
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.price-wrapper {
+    position: relative;
+}
+
+.price-prefix {
+    position: absolute;
+
+    left: 12px;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    color: #64748b;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.price-input {
+    padding-left: 40px;
+}
+
+
+/* =========================================================
+   DURATION
+========================================================= */
+
+.duration-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 9px;
+}
+
+
+/* =========================================================
+   GENERATE
+========================================================= */
+
+.generate-button {
+    width: 100%;
+    height: 52px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f97316,
+            #ea580c
+        );
+
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    margin-top: 4px;
+
+    box-shadow:
+        0 8px 18px
+        rgba(249,115,22,.20);
+}
+
+.generate-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   GENERATED LICENSE
+========================================================= */
+
+.generated-box {
+    display: none;
+
+    margin-top: 17px;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+}
+
+.generated-box.show {
+    display: block;
+}
+
+.generated-title {
+    color: #166534;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    margin-bottom: 7px;
+}
+
+.generated-license {
+    font-family:
+        Consolas,
+        monospace;
+
+    font-size: 15px;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    color: #15803d;
+
+    word-break: break-all;
+}
+
+.copy-button {
+    width: 100%;
+    height: 38px;
+
+    margin-top: 10px;
+
+    border: 1px solid #86efac;
+
+    background: #fff;
+
+    color: #166534;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-card {
+    overflow: hidden;
+}
+
+.table-tools {
+    padding: 14px 18px;
+
+    display: flex;
+
+    gap: 10px;
+
+    border-bottom:
+        1px solid #e2e8f0;
+}
+
+.search-input {
+    flex: 1;
+
+    height: 40px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 9px;
+
+    padding: 0 12px;
+
+    outline: none;
+
+    font-size: 12px;
+}
+
+.table-wrapper {
+    width: 100%;
+
+    max-height: 520px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+}
+
+table {
+    width: 100%;
+    max-width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    table-layout: fixed;
+}
+
+thead th {
+    position: sticky;
+
+    top: 0;
+
+    z-index: 5;
+}
+
+th {
+    background: #f8fafc;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .25px;
+
+    font-weight: 800;
+
+    text-align: left;
+
+    padding: 12px 8px;
+
+    border-bottom:
+        1px solid #e2e8f0;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+td {
+    padding: 13px 8px;
+
+    border-bottom:
+        1px solid #f1f5f9;
+
+    font-size: 12px;
+
+    vertical-align: middle;
+
+    white-space: normal;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    word-break: break-word;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+
+/* Six columns = 100% */
+
+th:nth-child(1),
+td:nth-child(1) {
+    width: 20%;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 17%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+    width: 15%;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+    width: 20%;
+}
+
+th:nth-child(5),
+td:nth-child(5) {
+    width: 10%;
+
+    text-align: center;
+}
+
+th:nth-child(6),
+td:nth-child(6) {
+    width: 18%;
+
+    text-align: center;
+}
+
+.license-code {
+    font-family:
+        Consolas,
+        monospace;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.business-name {
+    font-weight: 700;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.muted {
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 8px;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.badge-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-expired {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-blocked {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.action-buttons {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    flex-wrap: wrap;
+
+    width: 100%;
+}
+
+.action-button {
+    border: none;
+
+    background: #f1f5f9;
+
+    color: #334155;
+
+    padding: 6px 7px;
+
+    border-radius: 7px;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.action-button:hover {
+    background: #e2e8f0;
+}
+
+.action-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.change-price-button {
+    border: 1px solid #fed7aa;
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+    padding: 6px 7px;
+
+    border-radius: 7px;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.change-price-button:hover {
+    background: #ffedd5;
+}
+
+
+/* =========================================================
+   RESEND EMAIL API CONFIGURATION
+========================================================= */
+
+.resend-config-button {
+    border: 1px solid #c4b5fd;
+    background: #f5f3ff;
+    color: #6d28d9;
+    padding: 6px 7px;
+    border-radius: 7px;
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.resend-config-button:hover { background: #ede9fe; }
+
+.resend-config-overlay {
+    display: none; position: fixed; inset: 0; z-index: 1001;
+    background: rgba(15, 23, 42, .58); align-items: center;
+    justify-content: center; padding: 18px;
+}
+.resend-config-overlay.show { display: flex; }
+.resend-config-card {
+    width: min(560px, 100%); max-height: 92vh; overflow: auto;
+    background: #fff; border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .28);
+}
+.resend-config-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 14px; padding: 20px 22px 14px; border-bottom: 1px solid #e2e8f0;
+}
+.resend-config-head h3 { margin: 0; font-size: 18px; color: #0f172a; }
+.resend-config-head p { margin: 5px 0 0; color: #64748b; font-size: 12px; }
+.resend-config-close {
+    border: none; background: #f1f5f9; color: #334155; width: 34px; height: 34px;
+    border-radius: 8px; font-size: 22px; cursor: pointer;
+}
+.resend-config-body { padding: 20px 22px 22px; }
+.resend-config-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.resend-config-label { font-size: 11px; font-weight: 800; color: #334155; }
+.resend-config-input, .resend-config-select {
+    width: 100%; box-sizing: border-box; border: 1px solid #cbd5e1;
+    border-radius: 8px; padding: 10px 11px; font-size: 13px; outline: none;
+}
+.resend-config-input:focus, .resend-config-select:focus {
+    border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124, 58, 237, .10);
+}
+.resend-config-warning {
+    margin: 0 0 16px; padding: 11px 12px; border: 1px solid #ddd6fe;
+    border-radius: 8px; background: #f5f3ff; color: #5b21b6; font-size: 11px; line-height: 1.45;
+}
+.resend-config-help { margin-top: 5px; color: #64748b; font-size: 10px; line-height: 1.45; }
+.resend-config-status { margin-top: 12px; min-height: 18px; font-size: 12px; }
+.resend-config-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
+.resend-config-cancel, .resend-config-save {
+    border: none; border-radius: 8px; padding: 10px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.resend-config-cancel { background: #f1f5f9; color: #334155; }
+.resend-config-save { background: #7c3aed; color: #fff; }
+.resend-config-save:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 600px) { .resend-config-card { width: 100%; } }
+
+
+/* =========================================================
+   M-PESA CONFIGURATION
+========================================================= */
+
+.mpesa-config-button {
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 6px 7px;
+    border-radius: 7px;
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mpesa-config-button:hover {
+    background: #dbeafe;
+}
+
+.mpesa-config-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, .58);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.mpesa-config-overlay.show {
+    display: flex;
+}
+
+.mpesa-config-card {
+    width: min(560px, 100%);
+    max-height: 92vh;
+    overflow: auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .28);
+}
+
+.mpesa-config-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px 22px 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.mpesa-config-head h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #0f172a;
+}
+
+.mpesa-config-head p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.mpesa-config-close {
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.mpesa-config-body {
+    padding: 20px 22px 22px;
+}
+
+.mpesa-config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.mpesa-config-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mpesa-config-group.full {
+    grid-column: 1 / -1;
+}
+
+.mpesa-config-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #334155;
+}
+
+.mpesa-config-input,
+.mpesa-config-select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 11px;
+    font-size: 13px;
+    outline: none;
+}
+
+.mpesa-config-input:focus,
+.mpesa-config-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+}
+
+.mpesa-config-help {
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.mpesa-config-warning {
+    margin: 0 0 16px;
+    padding: 11px 12px;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.mpesa-config-status {
+    margin-top: 12px;
+    min-height: 18px;
+    font-size: 12px;
+}
+
+.mpesa-config-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.mpesa-config-cancel,
+.mpesa-config-save {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.mpesa-config-cancel {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.mpesa-config-save {
+    background: #2563eb;
+    color: #fff;
+}
+
+.mpesa-config-save:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .mpesa-config-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mpesa-config-group.full {
+        grid-column: auto;
+    }
+}
+
+.delete-license-button {
+    border: 1px solid #fecaca;
+
+    background: #fff;
+
+    color: #b91c1c;
+
+    padding: 6px 7px;
+
+    border-radius: 7px;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.delete-license-button:hover {
+    background: #fef2f2;
+}
+
+.delete-license-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   PAYMENT
+========================================================= */
+
+.payment-details {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+    line-height: 1.25;
+
+    min-width: 0;
+}
+
+.payment-amount {
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.payment-meta {
+    color: #64748b;
+
+    font-size: 9px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.payment-history-button {
+    margin-top: 4px;
+
+    padding: 4px 8px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 5px;
+
+    background: #f8fafc;
+
+    color: #334155;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.payment-history-button:hover {
+    background: #e2e8f0;
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty-state {
+    padding: 50px 20px;
+
+    text-align: center;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    max-width: 340px;
+
+    padding: 13px 16px;
+
+    border-radius: 11px;
+
+    background: #0f172a;
+
+    color: #fff;
+
+    font-size: 12px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.25);
+
+    transform:
+        translateY(100px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: .25s ease;
+
+    z-index: 500;
+}
+
+.toast.show {
+    transform: translateY(0);
+
+    opacity: 1;
+}
+
+
+/* =========================================================
+   PAYMENT HISTORY MODAL
+========================================================= */
+
+.payment-history-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(
+            15,
+            23,
+            42,
+            .55
+        );
+}
+
+.payment-history-card {
+    width:
+        min(
+            900px,
+            96vw
+        );
+
+    max-height: 88vh;
+
+    overflow: auto;
+
+    background: #fff;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.25);
+}
+
+.payment-history-head {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 14px;
+}
+
+.payment-history-head h3 {
+    margin: 0 0 4px;
+}
+
+.payment-history-close {
+    border: 0;
+
+    background: transparent;
+
+    font-size: 26px;
+
+    cursor: pointer;
+
+    line-height: 1;
+}
+
+.payment-history-table {
+    width: 100%;
+
+    min-width: 780px;
+
+    border-collapse: collapse;
+}
+
+.payment-history-table th,
+.payment-history-table td {
+    padding: 9px 8px;
+
+    border-bottom:
+        1px solid #e2e8f0;
+
+    text-align: left;
+
+    vertical-align: top;
+
+    font-size: 12px;
+}
+
+.payment-history-table th {
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.payment-history-error {
+    padding: 14px;
+
+    border-radius: 8px;
+
+    background: #fff1f2;
+
+    color: #9f1239;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-wrapper {
+        max-height: 500px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+
+    .table-wrapper {
+        overflow-x: hidden;
+    }
+
+    table {
+        font-size: 10px;
+    }
+
+    th {
+        padding: 10px 5px;
+
+        font-size: 8px;
+    }
+
+    td {
+        padding: 11px 5px;
+
+        font-size: 10px;
+    }
+
+    .license-code {
+        font-size: 9px;
+    }
+
+    .action-buttons {
+        gap: 3px;
+    }
+
+    .action-button,
+    .change-price-button,
+    .delete-license-button {
+        padding: 5px;
+
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 0 14px;
+
+        height: 62px;
+    }
+
+    .brand-text h1 {
+        font-size: 14px;
+    }
+
+    .brand-text span {
+        display: none;
+    }
+
+    .admin-status {
+        display: none;
+    }
+
+    .main {
+        padding: 20px 13px 35px;
+    }
+
+    .page-title h2 {
+        font-size: 22px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-value {
+        font-size: 21px;
+    }
+
+    .content-grid {
+        gap: 14px;
+    }
+
+    .table-tools {
+        flex-direction: column;
+    }
+
+    .toast {
+        left: 13px;
+        right: 13px;
+        bottom: 13px;
+
+        max-width: none;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =========================================================
+     LOGIN
+========================================================= -->
+
+<section
+    id="loginScreen"
+    class="login-screen"
+>
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            K
+        </div>
+
+        <div class="login-title">
+            KIM MINIMAT MANAGER
+        </div>
+
+        <div class="login-subtitle">
+            Secure License Management
+        </div>
+
+        <form id="loginForm">
+
+            <div class="login-group">
+
+                <label
+                    class="login-label"
+                    for="loginEmail"
+                >
+                    EMAIL
+                </label>
+
+                <input
+                    id="loginEmail"
+                    class="login-input"
+                    type="email"
+                    autocomplete="username"
+                    placeholder="Manager email"
+                    required
+                >
+
+            </div>
+
+            <div class="login-group">
+
+                <label
+                    class="login-label"
+                    for="loginPassword"
+                >
+                    PASSWORD
+                </label>
+
+                <input
+                    id="loginPassword"
+                    class="login-input"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Password"
+                    required
+                >
+
+            </div>
+
+            <button
+                id="loginButton"
+                class="login-button"
+                type="submit"
+            >
+                🔐 SIGN IN
+            </button>
+
+            <div
+                id="loginError"
+                class="login-error"
+            ></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     APPLICATION
+========================================================= -->
+
+<div
+    id="app"
+    class="app"
+>
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            K
+        </div>
+
+        <div class="brand-text">
+
+            <h1>
+                KIM MINIMAT MANAGER
+            </h1>
+
+            <span>
+                Joskev Developers · License Control
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="header-right">
+
+        <div class="admin-status">
+
+            <span class="online-dot"></span>
+
+            Manager
+
+        </div>
+
+        <button
+            id="logoutButton"
+            class="logout-button"
+            type="button"
+        >
+            LOGOUT
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="main">
+
+    <div class="page-title">
+
+        <h2>
+            License Dashboard
+        </h2>
+
+        <p>
+            Create and manage KIM MINIMAT SmartPOS licenses.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         STATS
+    ===================================================== -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Total Licenses
+            </div>
+
+            <div
+                id="totalLicenses"
+                class="stat-value"
+            >
+                0
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Active
+            </div>
+
+            <div
+                id="activeLicenses"
+                class="stat-value stat-active"
+            >
+                0
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Expired
+            </div>
+
+            <div
+                id="expiredLicenses"
+                class="stat-value stat-expired"
+            >
+                0
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Monthly Value
+            </div>
+
+            <div
+                id="monthlyValue"
+                class="stat-value stat-revenue"
+            >
+                KES 0
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTENT
+    ===================================================== -->
+
+    <section class="content-grid">
+
+
+        <!-- =================================================
+             CREATE LICENSE
+        ================================================= -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h3>
+                    🔐 Create New License
+                </h3>
+
+                <p>
+                    Generate a unique license for a customer.
+                </p>
+
+            </div>
+
+            <div class="form">
+
+                <div class="form-group">
+
+                    <label
+                        class="form-label"
+                        for="businessName"
+                    >
+                        BUSINESS NAME
+                    </label>
+
+                    <input
+                        id="businessName"
+                        class="form-input"
+                        type="text"
+                        placeholder="e.g. Kim Minimat"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label
+                        class="form-label"
+                        for="monthlyPrice"
+                    >
+                        MONTHLY PRICE
+                    </label>
+
+                    <div class="price-wrapper">
+
+                        <span class="price-prefix">
+                            KES
+                        </span>
+
+                        <input
+                            id="monthlyPrice"
+                            class="form-input price-input"
+                            type="number"
+                            min="0"
+                            step="1"
+                            value="500"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        LICENSE DURATION
+                    </label>
+
+                    <div class="duration-grid">
+
+                        <input
+                            id="duration"
+                            class="form-input"
+                            type="number"
+                            min="1"
+                            step="1"
+                            value="1"
+                        >
+
+                        <select
+                            id="durationUnit"
+                            class="form-select"
+                        >
+
+                            <option value="minutes">
+                                Minute(s)
+                            </option>
+
+                            <option value="months">
+                                Month(s)
+                            </option>
+
+                            <option value="years">
+                                Year(s)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="generateButton"
+                    class="generate-button"
+                    type="button"
+                >
+                    🔐 GENERATE LICENSE
+                </button>
+
+
+                <div
+                    id="generatedBox"
+                    class="generated-box"
+                >
+
+                    <div class="generated-title">
+                        NEW LICENSE GENERATED
+                    </div>
+
+                    <div
+                        id="generatedLicense"
+                        class="generated-license"
+                    ></div>
+
+                    <button
+                        id="copyLicenseButton"
+                        class="copy-button"
+                        type="button"
+                    >
+                        📋 COPY LICENSE
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             LICENSE TABLE
+        ================================================= -->
+
+        <div class="card table-card">
+
+            <div class="card-header">
+
+                <h3>
+                    📋 Licenses
+                </h3>
+
+                <p>
+                    Licenses stored securely in Supabase.
+                </p>
+
+            </div>
+
+            <div class="table-tools">
+
+                <input
+                    id="searchInput"
+                    class="search-input"
+                    type="search"
+                    placeholder="Search business or license..."
+                >
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                License
+                            </th>
+
+                            <th>
+                                Business
+                            </th>
+
+                            <th>
+                                Expires
+                            </th>
+
+                            <th>
+                                Payment Details
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="licenseTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="empty-state"
+                            >
+                                Loading licenses...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<!-- =========================================================
+     RESEND EMAIL API CONFIGURATION MODAL
+========================================================= -->
+
+<div id="resendConfigModal" class="resend-config-overlay" aria-hidden="true">
+    <div class="resend-config-card">
+        <div class="resend-config-head">
+            <div>
+                <h3>✉️ Resend Email Configuration</h3>
+                <p id="resendConfigBusiness">Shop</p>
+            </div>
+            <button type="button" class="resend-config-close" id="closeResendConfigButton" aria-label="Close">×</button>
+        </div>
+        <div class="resend-config-body">
+            <div class="resend-config-warning">
+                Each shop can use its own Resend API key. The API key is stored through the secure admin configuration endpoint and is never returned to the dashboard after saving.
+            </div>
+            <form id="resendConfigForm">
+                <input id="resendConfigLicenseId" type="hidden">
+                <div class="resend-config-group">
+                    <label class="resend-config-label" for="resendBusinessEmail">BUSINESS EMAIL</label>
+                    <input id="resendBusinessEmail" class="resend-config-input" type="email" autocomplete="off" spellcheck="false" required>
+                </div>
+                <div class="resend-config-group">
+                    <label class="resend-config-label" for="resendApiKey">RESEND API KEY</label>
+                    <input id="resendApiKey" class="resend-config-input" type="password" autocomplete="new-password" spellcheck="false" placeholder="re_...">
+                    <div class="resend-config-help">Leave the API key blank when editing to keep the existing key.</div>
+                </div>
+                <div class="resend-config-group">
+                    <label class="resend-config-label" for="resendStatus">STATUS</label>
+                    <select id="resendStatus" class="resend-config-select" required>
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="DISABLED">DISABLED</option>
+                    </select>
+                </div>
+                <div id="resendConfigStatus" class="resend-config-status"></div>
+                <div class="resend-config-actions">
+                    <button type="button" id="cancelResendConfigButton" class="resend-config-cancel">CANCEL</button>
+                    <button type="submit" id="saveResendConfigButton" class="resend-config-save">SAVE EMAIL API</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- =========================================================
+     M-PESA CONFIGURATION MODAL
+========================================================= -->
+
+<div
+    id="mpesaConfigModal"
+    class="mpesa-config-overlay"
+    aria-hidden="true"
+>
+
+    <div class="mpesa-config-card">
+
+        <div class="mpesa-config-head">
+
+            <div>
+                <h3>🔐 M-Pesa Configuration</h3>
+                <p id="mpesaConfigBusiness">Shop</p>
+            </div>
+
+            <button
+                type="button"
+                class="mpesa-config-close"
+                id="closeMpesaConfigButton"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="mpesa-config-body">
+
+            <div class="mpesa-config-warning">
+                These credentials belong to this shop's own Safaricom M-Pesa account.
+                They are never shown to the cashier and are sent only to the secure
+                admin M-Pesa configuration endpoint.
+            </div>
+
+            <form id="mpesaConfigForm">
+
+                <input id="mpesaConfigLicenseId" type="hidden">
+
+                <div class="mpesa-config-grid">
+
+                    <div class="mpesa-config-group">
+                        <label class="mpesa-config-label" for="mpesaEnvironment">ENVIRONMENT</label>
+                        <select id="mpesaEnvironment" class="mpesa-config-select" required>
+                            <option value="sandbox">Sandbox</option>
+                            <option value="production">Production</option>
+                        </select>
+                    </div>
+
+                    <div class="mpesa-config-group">
+                        <label class="mpesa-config-label" for="mpesaStatus">STATUS</label>
+                        <select id="mpesaStatus" class="mpesa-config-select" required>
+                            <option value="ACTIVE">ACTIVE</option>
+                            <option value="DISABLED">DISABLED</option>
+                        </select>
+                    </div>
+
+                    <div class="mpesa-config-group full">
+                        <label class="mpesa-config-label" for="mpesaConsumerKey">MPESA CONSUMER KEY</label>
+                        <input id="mpesaConsumerKey" class="mpesa-config-input" type="text" autocomplete="off" spellcheck="false">
+                    </div>
+
+                    <div class="mpesa-config-group full">
+                        <label class="mpesa-config-label" for="mpesaConsumerSecret">MPESA CONSUMER SECRET</label>
+                        <input id="mpesaConsumerSecret" class="mpesa-config-input" type="password" autocomplete="new-password" spellcheck="false">
+                    </div>
+
+                    <div class="mpesa-config-group">
+                        <label class="mpesa-config-label" for="mpesaShortcode">MPESA SHORTCODE</label>
+                        <input id="mpesaShortcode" class="mpesa-config-input" type="text" inputmode="numeric" autocomplete="off">
+                    </div>
+
+                    <div class="mpesa-config-group">
+                        <label class="mpesa-config-label" for="mpesaPasskey">MPESA PASSKEY</label>
+                        <input id="mpesaPasskey" class="mpesa-config-input" type="password" autocomplete="new-password" spellcheck="false">
+                    </div>
+
+                </div>
+
+                <div id="mpesaConfigHelp" class="mpesa-config-help">
+                    Leave credential fields blank when editing if you want to keep the existing secret values.
+                </div>
+
+                <div id="mpesaConfigStatus" class="mpesa-config-status"></div>
+
+                <div class="mpesa-config-actions">
+                    <button type="button" id="cancelMpesaConfigButton" class="mpesa-config-cancel">CANCEL</button>
+                    <button type="submit" id="saveMpesaConfigButton" class="mpesa-config-save">SAVE M-PESA CONFIG</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     PAYMENT HISTORY MODAL
+========================================================= -->
+
+<div
+    id="paymentHistoryModal"
+    class="payment-history-overlay"
+    aria-hidden="true"
+>
+
+    <div class="payment-history-card">
+
+        <div class="payment-history-head">
+
+            <div>
+
+                <h3 id="paymentHistoryTitle">
+                    Payment History
+                </h3>
+
+                <div
+                    id="paymentHistoryBusiness"
+                    class="muted"
+                ></div>
+
+            </div>
+
+            <button
+                type="button"
+                class="payment-history-close"
+                id="closePaymentHistoryButton"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div id="paymentHistoryContent">
+
+            <div class="empty-state">
+                Loading payment history...
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SUPABASE
+========================================================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+></script>
+
+
+<script>
+
+/* =========================================================
+   KIM MINIMAT MANAGER
+   SUPABASE CONFIGURATION
+========================================================= */
+
+const SUPABASE_URL =
+    "https://gosgcgajdecgtceniveh.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable__vtpqZLDAtBgtTBEFbYDhA_DHFELW8G";
+
+
+const {
+    createClient
+} = window.supabase;
+
+
+const supabaseClient =
+    createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY,
+        {
+            auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true
+            }
+        }
+    );
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const loginScreen =
+    document.getElementById("loginScreen");
+
+const app =
+    document.getElementById("app");
+
+const loginForm =
+    document.getElementById("loginForm");
+
+const loginButton =
+    document.getElementById("loginButton");
+
+const loginError =
+    document.getElementById("loginError");
+
+const logoutButton =
+    document.getElementById("logoutButton");
+
+const businessName =
+    document.getElementById("businessName");
+
+const monthlyPrice =
+    document.getElementById("monthlyPrice");
+
+const duration =
+    document.getElementById("duration");
+
+const durationUnit =
+    document.getElementById("durationUnit");
+
+const generateButton =
+    document.getElementById("generateButton");
+
+const generatedBox =
+    document.getElementById("generatedBox");
+
+const generatedLicense =
+    document.getElementById("generatedLicense");
+
+const copyLicenseButton =
+    document.getElementById("copyLicenseButton");
+
+const licenseTableBody =
+    document.getElementById("licenseTableBody");
+
+const searchInput =
+    document.getElementById("searchInput");
+
+const paymentHistoryModal =
+    document.getElementById(
+        "paymentHistoryModal"
+    );
+
+const paymentHistoryTitle =
+    document.getElementById(
+        "paymentHistoryTitle"
+    );
+
+const paymentHistoryBusiness =
+    document.getElementById(
+        "paymentHistoryBusiness"
+    );
+
+const paymentHistoryContent =
+    document.getElementById(
+        "paymentHistoryContent"
+    );
+
+const closePaymentHistoryButton =
+    document.getElementById(
+        "closePaymentHistoryButton"
+    );
+
+
+const mpesaConfigModal =
+    document.getElementById(
+        "mpesaConfigModal"
+    );
+
+const mpesaConfigBusiness =
+    document.getElementById(
+        "mpesaConfigBusiness"
+    );
+
+const mpesaConfigForm =
+    document.getElementById(
+        "mpesaConfigForm"
+    );
+
+const mpesaConfigLicenseId =
+    document.getElementById(
+        "mpesaConfigLicenseId"
+    );
+
+const mpesaEnvironment =
+    document.getElementById(
+        "mpesaEnvironment"
+    );
+
+const mpesaStatus =
+    document.getElementById(
+        "mpesaStatus"
+    );
+
+const mpesaConsumerKey =
+    document.getElementById(
+        "mpesaConsumerKey"
+    );
+
+const mpesaConsumerSecret =
+    document.getElementById(
+        "mpesaConsumerSecret"
+    );
+
+const mpesaShortcode =
+    document.getElementById(
+        "mpesaShortcode"
+    );
+
+const mpesaPasskey =
+    document.getElementById(
+        "mpesaPasskey"
+    );
+
+const mpesaConfigStatus =
+    document.getElementById(
+        "mpesaConfigStatus"
+    );
+
+const saveMpesaConfigButton =
+    document.getElementById(
+        "saveMpesaConfigButton"
+    );
+
+const closeMpesaConfigButton =
+    document.getElementById(
+        "closeMpesaConfigButton"
+    );
+
+const cancelMpesaConfigButton =
+    document.getElementById(
+        "cancelMpesaConfigButton"
+    );
+
+const resendConfigModal = document.getElementById("resendConfigModal");
+const resendConfigBusiness = document.getElementById("resendConfigBusiness");
+const resendConfigForm = document.getElementById("resendConfigForm");
+const resendConfigLicenseId = document.getElementById("resendConfigLicenseId");
+const resendBusinessEmail = document.getElementById("resendBusinessEmail");
+const resendApiKey = document.getElementById("resendApiKey");
+const resendStatus = document.getElementById("resendStatus");
+const resendConfigStatus = document.getElementById("resendConfigStatus");
+const saveResendConfigButton = document.getElementById("saveResendConfigButton");
+const closeResendConfigButton = document.getElementById("closeResendConfigButton");
+const cancelResendConfigButton = document.getElementById("cancelResendConfigButton");
+
+
+/* =========================================================
+   GLOBAL STATE
+========================================================= */
+
+window.licenseData = [];
+
+let managerRealtimeChannel = null;
+
+let realtimeRefreshInProgress = false;
+
+let realtimeRefreshTimer = null;
+
+let appLoading = false;
+
+let toastTimer = null;
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+loginForm.addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        const email =
+            document
+                .getElementById("loginEmail")
+                .value
+                .trim();
+
+        const password =
+            document
+                .getElementById("loginPassword")
+                .value;
+
+        loginError.classList.remove("show");
+
+        loginButton.disabled = true;
+
+        loginButton.textContent =
+            "SIGNING IN...";
+
+        try {
+
+            const {
+                error
+            } =
+                await supabaseClient
+                    .auth
+                    .signInWithPassword({
+                        email,
+                        password
+                    });
+
+            if (error) {
+                throw error;
+            }
+
+            showApp();
+
+        }
+        catch (error) {
+
+            console.error(
+                "Login error:",
+                error
+            );
+
+            loginError.textContent =
+                error.message ||
+                "Could not sign in.";
+
+            loginError.classList.add("show");
+
+        }
+        finally {
+
+            loginButton.disabled = false;
+
+            loginButton.textContent =
+                "🔐 SIGN IN";
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+logoutButton.addEventListener(
+    "click",
+    async () => {
+
+        try {
+
+            await stopManagerRealtime();
+
+            await supabaseClient
+                .auth
+                .signOut();
+
+        }
+        catch (error) {
+
+            console.error(
+                "Logout error:",
+                error
+            );
+
+        }
+
+        showLogin();
+
+    }
+);
+
+
+/* =========================================================
+   AUTH STATE
+========================================================= */
+
+supabaseClient
+    .auth
+    .onAuthStateChange(
+        (
+            event,
+            session
+        ) => {
+
+            if (session) {
+
+                showApp();
+
+            }
+            else {
+
+                showLogin();
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   SHOW APP
+========================================================= */
+
+async function showApp() {
+
+    loginScreen.style.display =
+        "none";
+
+    app.classList.add("visible");
+
+    startManagerRealtime();
+
+    if (!appLoading) {
+
+        appLoading = true;
+
+        try {
+
+            await loadLicenses(true);
+
+        }
+        finally {
+
+            appLoading = false;
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   SHOW LOGIN
+========================================================= */
+
+function showLogin() {
+
+    app.classList.remove("visible");
+
+    loginScreen.style.display =
+        "flex";
+
+    window.licenseData = [];
+
+    licenseTableBody.innerHTML = `
+        <tr>
+            <td
+                colspan="6"
+                class="empty-state"
+            >
+                Please sign in to manage licenses.
+            </td>
+        </tr>
+    `;
+
+}
+
+
+/* =========================================================
+   RANDOM LICENSE CHARACTERS
+========================================================= */
+
+function randomCharacters(length) {
+
+    const characters =
+        "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    const values =
+        new Uint32Array(length);
+
+    crypto.getRandomValues(values);
+
+    let result = "";
+
+    for (
+        let i = 0;
+        i < length;
+        i++
+    ) {
+
+        result +=
+            characters[
+                values[i] %
+                characters.length
+            ];
+
+    }
+
+    return result;
+
+}
+
+
+/* =========================================================
+   GENERATE LICENSE KEY
+========================================================= */
+
+function generateLicenseKey() {
+
+    return (
+        "KIM-" +
+        randomCharacters(4) +
+        "-" +
+        randomCharacters(4) +
+        "-" +
+        randomCharacters(4)
+    );
+
+}
+
+
+/* =========================================================
+   EXPIRY
+========================================================= */
+
+function calculateExpiry() {
+
+    const amount =
+        Number(duration.value);
+
+    if (
+        !Number.isFinite(amount) ||
+        amount < 1
+    ) {
+
+        return null;
+
+    }
+
+    const date = new Date();
+
+    if (
+        durationUnit.value ===
+        "minutes"
+    ) {
+
+        date.setMinutes(
+            date.getMinutes() +
+            amount
+        );
+
+    }
+    else if (
+        durationUnit.value ===
+        "years"
+    ) {
+
+        date.setFullYear(
+            date.getFullYear() +
+            amount
+        );
+
+    }
+    else {
+
+        date.setMonth(
+            date.getMonth() +
+            amount
+        );
+
+    }
+
+    return date.toISOString();
+
+}
+
+
+/* =========================================================
+   CREATE LICENSE
+========================================================= */
+
+generateButton.addEventListener(
+    "click",
+    async () => {
+
+        const business =
+            businessName.value.trim();
+
+        const price =
+            Number(monthlyPrice.value);
+
+        if (!business) {
+
+            showToast(
+                "Enter the business name."
+            );
+
+            businessName.focus();
+
+            return;
+
+        }
+
+        if (
+            !Number.isFinite(price) ||
+            price < 0
+        ) {
+
+            showToast(
+                "Enter a valid monthly price."
+            );
+
+            monthlyPrice.focus();
+
+            return;
+
+        }
+
+        const expiry =
+            calculateExpiry();
+
+        if (!expiry) {
+
+            showToast(
+                "Enter a valid license duration."
+            );
+
+            duration.focus();
+
+            return;
+
+        }
+
+        generateButton.disabled = true;
+
+        generateButton.textContent =
+            "CREATING LICENSE...";
+
+        try {
+
+            let inserted = null;
+
+            for (
+                let attempt = 0;
+                attempt < 7;
+                attempt++
+            ) {
+
+                const licenseKey =
+                    generateLicenseKey();
+
+                const {
+                    data,
+                    error
+                } =
+                    await supabaseClient
+                        .from("licenses")
+                        .insert({
+                            license_key:
+                                licenseKey,
+
+                            business_name:
+                                business,
+
+                            monthly_price:
+                                price,
+
+                            status:
+                                "ACTIVE",
+
+                            activated_devices:
+                                0,
+
+                            expires_at:
+                                expiry
+                        })
+                        .select()
+                        .single();
+
+                if (!error) {
+
+                    inserted = data;
+
+                    break;
+
+                }
+
+                /*
+                 * 23505 = unique violation.
+                 * Retry with another license key.
+                 */
+
+                if (
+                    error.code !==
+                    "23505"
+                ) {
+
+                    throw error;
+
+                }
+
+            }
+
+            if (!inserted) {
+
+                throw new Error(
+                    "Could not generate a unique license. Please try again."
+                );
+
+            }
+
+            generatedLicense.textContent =
+                inserted.license_key;
+
+            generatedBox.classList.add("show");
+
+            businessName.value = "";
+
+            await loadLicenses(false);
+
+            showToast(
+                "License created successfully."
+            );
+
+        }
+        catch (error) {
+
+            console.error(
+                "Create license error:",
+                error
+            );
+
+            showToast(
+                error.message ||
+                "Could not create license."
+            );
+
+        }
+        finally {
+
+            generateButton.disabled =
+                false;
+
+            generateButton.textContent =
+                "🔐 GENERATE LICENSE";
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   LOAD LICENSES
+========================================================= */
+
+async function loadLicenses(
+    showLoading = true
+) {
+
+    if (
+        !app.classList.contains("visible")
+    ) {
+
+        return;
+
+    }
+
+    if (showLoading) {
+
+        licenseTableBody.innerHTML = `
+            <tr>
+                <td
+                    colspan="6"
+                    class="empty-state"
+                >
+                    Loading licenses...
+                </td>
+            </tr>
+        `;
+
+    }
+
+    try {
+
+        const {
+            data,
+            error
+        } =
+            await supabaseClient
+                .from("licenses")
+                .select(`
+                    id,
+                    license_key,
+                    business_name,
+                    monthly_price,
+                    status,
+                    activated_devices,
+                    created_at,
+                    expires_at
+                `)
+                .order(
+                    "created_at",
+                    {
+                        ascending: false
+                    }
+                );
+
+        if (error) {
+            throw error;
+        }
+
+        const licenses =
+            data || [];
+
+
+        /*
+         * Start with the license data.
+         */
+
+        window.licenseData =
+            licenses.map(
+                license => ({
+                    ...license,
+                    latest_payment: null
+                })
+            );
+
+
+        /*
+         * Get successful payments.
+         *
+         * The amount is kept directly in KES.
+         * No multiplication by 100.
+         */
+
+        const licenseIds =
+            licenses
+                .map(
+                    license =>
+                        license.id
+                )
+                .filter(Boolean);
+
+
+        if (
+            licenseIds.length > 0
+        ) {
+
+            const {
+                data:
+                    paymentData,
+                error:
+                    paymentError
+            } =
+                await supabaseClient
+                    .from(
+                        "subscription_payments"
+                    )
+                    .select(`
+                        id,
+                        license_id,
+                        amount,
+                        status,
+                        paid_at,
+                        mpesa_receipt
+                    `)
+                    .in(
+                        "license_id",
+                        licenseIds
+                    )
+                    .eq(
+                        "status",
+                        "SUCCESS"
+                    )
+                    .order(
+                        "paid_at",
+                        {
+                            ascending: false
+                        }
+                    );
+
+            if (paymentError) {
+
+                console.warn(
+                    "Could not load payment details:",
+                    paymentError
+                );
+
+            }
+            else {
+
+                const paymentsByLicense = {};
+
+                (
+                    paymentData || []
+                )
+                .forEach(
+                    payment => {
+
+                        /*
+                         * Because the query is ordered
+                         * newest first, the first payment
+                         * for each license is the latest.
+                         */
+
+                        if (
+                            !paymentsByLicense[
+                                payment.license_id
+                            ]
+                        ) {
+
+                            paymentsByLicense[
+                                payment.license_id
+                            ] = payment;
+
+                        }
+
+                    }
+                );
+
+
+                window.licenseData =
+                    window.licenseData.map(
+                        license => ({
+                            ...license,
+
+                            latest_payment:
+                                paymentsByLicense[
+                                    license.id
+                                ] || null
+                        })
+                    );
+
+            }
+
+        }
+
+
+        renderLicenses();
+
+    }
+    catch (error) {
+
+        console.error(
+            "Load licenses error:",
+            error
+        );
+
+        /*
+         * During silent realtime refresh,
+         * keep the existing usable data.
+         */
+
+        if (
+            showLoading ||
+            !window.licenseData.length
+        ) {
+
+            licenseTableBody.innerHTML = `
+                <tr>
+                    <td
+                        colspan="6"
+                        class="empty-state"
+                    >
+                        Could not load license records.
+                    </td>
+                </tr>
+            `;
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   ACTUAL STATUS
+========================================================= */
+
+function getActualStatus(
+    license
+) {
+
+    if (
+        String(
+            license.status || ""
+        ).toUpperCase() ===
+        "BLOCKED"
+    ) {
+
+        return "BLOCKED";
+
+    }
+
+    if (
+        license.expires_at &&
+        new Date(
+            license.expires_at
+        ) <= new Date()
+    ) {
+
+        return "EXPIRED";
+
+    }
+
+    return "ACTIVE";
+
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+function statusBadge(
+    status
+) {
+
+    if (
+        status === "ACTIVE"
+    ) {
+
+        return `
+            <span class="badge badge-active">
+                ACTIVE
+            </span>
+        `;
+
+    }
+
+    if (
+        status === "EXPIRED"
+    ) {
+
+        return `
+            <span class="badge badge-expired">
+                EXPIRED
+            </span>
+        `;
+
+    }
+
+    return `
+        <span class="badge badge-blocked">
+            BLOCKED
+        </span>
+    `;
+
+}
+
+
+/* =========================================================
+   RENDER LICENSES
+========================================================= */
+
+function renderLicenses() {
+
+    const licenses =
+        window.licenseData || [];
+
+    const search =
+        searchInput.value
+            .trim()
+            .toLowerCase();
+
+
+    const filtered =
+        licenses.filter(
+            license => {
+
+                const licenseKey =
+                    String(
+                        license.license_key || ""
+                    ).toLowerCase();
+
+                const business =
+                    String(
+                        license.business_name || ""
+                    ).toLowerCase();
+
+                return (
+                    !search ||
+                    licenseKey.includes(search) ||
+                    business.includes(search)
+                );
+
+            }
+        );
+
+
+    if (
+        filtered.length === 0
+    ) {
+
+        licenseTableBody.innerHTML = `
+            <tr>
+                <td
+                    colspan="6"
+                    class="empty-state"
+                >
+                    ${
+                        licenses.length
+                            ? "No licenses found."
+                            : "No licenses have been created yet."
+                    }
+                </td>
+            </tr>
+        `;
+
+        updateStats();
+
+        return;
+
+    }
+
+
+    licenseTableBody.innerHTML =
+        filtered
+            .map(
+                license => {
+
+                    const status =
+                        getActualStatus(
+                            license
+                        );
+
+                    const latestPayment =
+                        license.latest_payment ||
+                        null;
+
+
+                    const paymentDetails =
+                        latestPayment
+
+                            ? `
+                                <div
+                                    class="payment-details"
+                                >
+
+                                    <span
+                                        class="payment-amount"
+                                    >
+                                        KES ${
+                                            Number(
+                                                latestPayment.amount || 0
+                                            ).toLocaleString()
+                                        }
+                                    </span>
+
+                                    <span
+                                        class="payment-meta"
+                                    >
+                                        ${formatDate(
+                                            latestPayment.paid_at
+                                        )}
+
+                                        ${
+                                            latestPayment.mpesa_receipt
+                                                ? " · " +
+                                                  escapeHtml(
+                                                      latestPayment.mpesa_receipt
+                                                  )
+                                                : ""
+                                        }
+                                    </span>
+
+                                </div>
+                            `
+
+                            : `
+                                <div
+                                    class="payment-details"
+                                >
+
+                                    <span
+                                        class="payment-meta"
+                                    >
+                                        No payment recorded
+                                    </span>
+
+                                </div>
+                            `;
+
+
+                    const expiryStyle =
+                        license.expires_at &&
+                        new Date(
+                            license.expires_at
+                        ) <= new Date()
+
+                            ? 'style="color:#dc2626;font-weight:700;"'
+
+                            : "";
+
+
+                    return `
+                        <tr>
+
+                            <!-- LICENSE -->
+
+                            <td>
+
+                                <div
+                                    class="license-code"
+                                    title="${escapeHtml(
+                                        license.license_key
+                                    )}"
+                                >
+                                    ${escapeHtml(
+                                        license.license_key
+                                    )}
+                                </div>
+
+                                <div class="muted">
+                                    ${formatDate(
+                                        license.created_at
+                                    )}
+                                </div>
+
+                            </td>
+
+
+                            <!-- BUSINESS -->
+
+                            <td>
+
+                                <div
+                                    class="business-name"
+                                    title="${escapeHtml(
+                                        license.business_name
+                                    )}"
+                                >
+                                    ${escapeHtml(
+                                        license.business_name
+                                    )}
+                                </div>
+
+                            </td>
+
+
+                            <!-- EXPIRES -->
+
+                            <td>
+
+                                <span ${expiryStyle}>
+                                    ${formatDate(
+                                        license.expires_at
+                                    )}
+                                </span>
+
+                            </td>
+
+
+                            <!-- PAYMENT -->
+
+                            <td>
+
+                                ${paymentDetails}
+
+                                <button
+                                    type="button"
+                                    class="payment-history-button"
+                                    data-payment-license-id="${escapeHtml(
+                                        license.id
+                                    )}"
+                                >
+                                    Check
+                                </button>
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                ${statusBadge(
+                                    status
+                                )}
+
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+                                <div
+                                    class="action-buttons"
+                                >
+
+                                    <button
+                                        class="resend-config-button"
+                                        type="button"
+                                        data-resend-license-id="${escapeHtml(
+                                            license.id
+                                        )}"
+                                        data-resend-business-name="${escapeHtml(
+                                            license.business_name
+                                        )}"
+                                        data-resend-business-email="${escapeHtml(
+                                            license.business_email || ""
+                                        )}"
+                                    >
+                                        EMAIL API
+                                    </button>
+
+
+                                    <button
+                                        class="action-button"
+                                        type="button"
+                                        ${
+                                            status ===
+                                            "EXPIRED"
+                                                ? "disabled"
+                                                : ""
+                                        }
+                                        data-action-license-id="${escapeHtml(
+                                            license.id
+                                        )}"
+                                        data-action-status="${escapeHtml(
+                                            status
+                                        )}"
+                                    >
+                                        ${
+                                            status === "EXPIRED"
+
+                                                ? "Expired"
+
+                                                : status === "BLOCKED"
+
+                                                    ? "Activate"
+
+                                                    : "Block"
+                                        }
+                                    </button>
+
+
+                                    <button
+                                        class="mpesa-config-button"
+                                        type="button"
+                                        data-mpesa-license-id="${escapeHtml(
+                                            license.id
+                                        )}"
+                                        data-mpesa-business-name="${escapeHtml(
+                                            license.business_name
+                                        )}"
+                                    >
+                                        M-PESA
+                                    </button>
+
+
+                                    <button
+                                        class="change-price-button"
+                                        type="button"
+                                        data-price-license-id="${escapeHtml(
+                                            license.id
+                                        )}"
+                                        data-current-price="${Number(
+                                            license.monthly_price
+                                        ) || 0}"
+                                    >
+                                        Price
+                                    </button>
+
+
+                                    <button
+                                        class="delete-license-button"
+                                        type="button"
+                                        data-license-id="${escapeHtml(
+                                            license.id
+                                        )}"
+                                        data-license-key="${escapeHtml(
+                                            license.license_key
+                                        )}"
+                                    >
+                                        DELETE
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    `;
+
+                }
+            )
+            .join("");
+
+
+    updateStats();
+
+}
+
+
+/* =========================================================
+   UPDATE STATS
+========================================================= */
+
+function updateStats() {
+
+    const licenses =
+        window.licenseData || [];
+
+    let active = 0;
+
+    let expired = 0;
+
+    let monthly = 0;
+
+
+    licenses.forEach(
+        license => {
+
+            const status =
+                getActualStatus(
+                    license
+                );
+
+            if (
+                status === "ACTIVE"
+            ) {
+
+                active++;
+
+                monthly +=
+                    Number(
+                        license.monthly_price
+                    ) || 0;
+
+            }
+
+            if (
+                status === "EXPIRED"
+            ) {
+
+                expired++;
+
+            }
+
+        }
+    );
+
+
+    document.getElementById(
+        "totalLicenses"
+    ).textContent =
+        licenses.length;
+
+
+    document.getElementById(
+        "activeLicenses"
+    ).textContent =
+        active;
+
+
+    document.getElementById(
+        "expiredLicenses"
+    ).textContent =
+        expired;
+
+
+    document.getElementById(
+        "monthlyValue"
+    ).textContent =
+        "KES " +
+        monthly.toLocaleString();
+
+}
+
+
+/* =========================================================
+   M-PESA CONFIGURATION
+========================================================= */
+
+function setMpesaConfigMessage(
+    message,
+    isError = false
+) {
+
+    mpesaConfigStatus.textContent =
+        message || "";
+
+    mpesaConfigStatus.style.color =
+        isError ? "#b91c1c" : "#166534";
+}
+
+function closeMpesaConfig() {
+
+    mpesaConfigModal.classList.remove(
+        "show"
+    );
+
+    mpesaConfigModal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    mpesaConfigForm.reset();
+
+    mpesaConfigLicenseId.value = "";
+
+    setMpesaConfigMessage(
+        ""
+    );
+}
+
+async function openMpesaConfig(
+    licenseId,
+    businessNameValue
+) {
+
+    if (!licenseId) {
+        showToast(
+            "Invalid license."
+        );
+        return;
+    }
+
+    mpesaConfigLicenseId.value =
+        licenseId;
+
+    mpesaConfigBusiness.textContent =
+        businessNameValue || "Shop";
+
+    mpesaEnvironment.value =
+        "sandbox";
+
+    mpesaStatus.value =
+        "ACTIVE";
+
+    mpesaConsumerKey.value = "";
+    mpesaConsumerSecret.value = "";
+    mpesaShortcode.value = "";
+    mpesaPasskey.value = "";
+
+    setMpesaConfigMessage(
+        "Loading current configuration..."
+    );
+
+    mpesaConfigModal.classList.add(
+        "show"
+    );
+
+    mpesaConfigModal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    try {
+
+        const {
+            data: {
+                session
+            }
+        } = await supabaseClient.auth.getSession();
+
+        if (!session?.access_token) {
+            throw new Error(
+                "Your admin session has expired. Please sign in again."
+            );
+        }
+
+        const response =
+            await fetch(
+                `${SUPABASE_URL}/functions/v1/admin-mpesa-config`,
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${session.access_token}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        action: "get",
+                        licenseId
+                    })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message ||
+                "Could not load M-Pesa configuration."
+            );
+        }
+
+        const config =
+            result.config || {};
+
+        mpesaEnvironment.value =
+            config.environment || "sandbox";
+
+        mpesaStatus.value =
+            config.status || "ACTIVE";
+
+        mpesaShortcode.value =
+            config.shortcode || "";
+
+        setMpesaConfigMessage(
+            config.exists
+                ? "Configuration exists. Enter new secret values only if you are replacing them."
+                : "No M-Pesa configuration exists yet. Enter all four credentials."
+        );
+
+    }
+    catch (error) {
+
+        console.error(
+            "Load M-Pesa configuration error:",
+            error
+        );
+
+        setMpesaConfigMessage(
+            error.message ||
+            "Could not load M-Pesa configuration.",
+            true
+        );
+    }
+}
+
+mpesaConfigForm.addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        const licenseId =
+            mpesaConfigLicenseId.value.trim();
+
+        if (!licenseId) {
+            setMpesaConfigMessage(
+                "License is missing.",
+                true
+            );
+            return;
+        }
+
+        const payload = {
+            action: "save",
+            licenseId,
+            environment: mpesaEnvironment.value,
+            status: mpesaStatus.value,
+            consumerKey: mpesaConsumerKey.value.trim(),
+            consumerSecret: mpesaConsumerSecret.value.trim(),
+            shortcode: mpesaShortcode.value.trim(),
+            passkey: mpesaPasskey.value.trim()
+        };
+
+        if (!payload.shortcode) {
+            setMpesaConfigMessage(
+                "M-Pesa shortcode is required.",
+                true
+            );
+            return;
+        }
+
+        saveMpesaConfigButton.disabled = true;
+        saveMpesaConfigButton.textContent =
+            "SAVING...";
+
+        setMpesaConfigMessage(
+            "Saving securely..."
+        );
+
+        try {
+
+            const {
+                data: {
+                    session
+                }
+            } = await supabaseClient.auth.getSession();
+
+            if (!session?.access_token) {
+                throw new Error(
+                    "Your admin session has expired. Please sign in again."
+                );
+            }
+
+            const response =
+                await fetch(
+                    `${SUPABASE_URL}/functions/v1/admin-mpesa-config`,
+                    {
+                        method: "POST",
+                        headers: {
+                            Authorization: `Bearer ${session.access_token}`,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+            const result =
+                await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message ||
+                    "Could not save M-Pesa configuration."
+                );
+            }
+
+            setMpesaConfigMessage(
+                "M-Pesa configuration saved successfully."
+            );
+
+            showToast(
+                "M-Pesa configuration saved."
+            );
+
+            setTimeout(
+                closeMpesaConfig,
+                700
+            );
+
+        }
+        catch (error) {
+
+            console.error(
+                "Save M-Pesa configuration error:",
+                error
+            );
+
+            setMpesaConfigMessage(
+                error.message ||
+                "Could not save M-Pesa configuration.",
+                true
+            );
+        }
+        finally {
+
+            saveMpesaConfigButton.disabled = false;
+            saveMpesaConfigButton.textContent =
+                "SAVE M-PESA CONFIG";
+        }
+    }
+);
+
+closeMpesaConfigButton.addEventListener(
+    "click",
+    closeMpesaConfig
+);
+
+cancelMpesaConfigButton.addEventListener(
+    "click",
+    closeMpesaConfig
+);
+
+mpesaConfigModal.addEventListener(
+    "click",
+    event => {
+        if (event.target === mpesaConfigModal) {
+            closeMpesaConfig();
+        }
+    }
+);
+
+
+/* =========================================================
+   RESEND EMAIL API CONFIGURATION
+========================================================= */
+
+function setResendConfigMessage(message, isError = false) {
+    resendConfigStatus.textContent = message || "";
+    resendConfigStatus.style.color = isError ? "#b91c1c" : "#166534";
+}
+
+function closeResendConfig() {
+    resendConfigModal.classList.remove("show");
+    resendConfigModal.setAttribute("aria-hidden", "true");
+    resendConfigForm.reset();
+    resendConfigLicenseId.value = "";
+    resendBusinessEmail.value = "";
+    resendApiKey.value = "";
+    resendStatus.value = "ACTIVE";
+    setResendConfigMessage("");
+}
+
+async function openResendConfig(licenseId, businessNameValue, businessEmailValue) {
+    if (!licenseId) {
+        showToast("Invalid license.");
+        return;
+    }
+
+    resendConfigLicenseId.value = licenseId;
+    resendConfigBusiness.textContent = businessNameValue || "Shop";
+    resendBusinessEmail.value = String(businessEmailValue || "").trim().toLowerCase();
+    resendApiKey.value = "";
+    resendStatus.value = "ACTIVE";
+
+    setResendConfigMessage("Loading current configuration...");
+    resendConfigModal.classList.add("show");
+    resendConfigModal.setAttribute("aria-hidden", "false");
+
+    try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (!session?.access_token) {
+            throw new Error("Your admin session has expired. Please sign in again.");
+        }
+
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/admin-resend-config`,
+            {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${session.access_token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ action: "get", licenseId })
+            }
+        );
+
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Could not load email API configuration.");
+        }
+
+        const config = result.config || {};
+        resendBusinessEmail.value = String(
+            config.businessEmail || businessEmailValue || ""
+        ).trim().toLowerCase();
+        resendStatus.value = config.status || "ACTIVE";
+
+        setResendConfigMessage(
+            config.exists
+                ? "Configuration exists. Enter a new API key only if you are replacing it."
+                : "No Resend configuration exists yet. Enter the API key for this shop."
+        );
+    }
+    catch (error) {
+        console.error("Load Resend configuration error:", error);
+        setResendConfigMessage(
+            error.message || "Could not load email API configuration.",
+            true
+        );
+    }
+}
+
+resendConfigForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const licenseId = String(resendConfigLicenseId.value || "").trim();
+    const businessEmail = String(resendBusinessEmail.value || "").trim().toLowerCase();
+    const apiKey = String(resendApiKey.value || "").trim();
+    const status = String(resendStatus.value || "ACTIVE").trim().toUpperCase();
+
+    if (!licenseId) {
+        setResendConfigMessage("License ID is required.", true);
+        return;
+    }
+
+    if (!businessEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(businessEmail)) {
+        setResendConfigMessage("Enter a valid business email address.", true);
+        return;
+    }
+
+    if (status !== "ACTIVE" && status !== "DISABLED") {
+        setResendConfigMessage("Invalid email API status.", true);
+        return;
+    }
+
+    try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (!session?.access_token) {
+            throw new Error("Your admin session has expired. Please sign in again.");
+        }
+
+        saveResendConfigButton.disabled = true;
+        saveResendConfigButton.textContent = "SAVING...";
+        setResendConfigMessage("Saving email API configuration...");
+
+        const payload = { action: "save", licenseId, businessEmail, status };
+        if (apiKey) payload.apiKey = apiKey;
+
+        const response = await fetch(
+            `${SUPABASE_URL}/functions/v1/admin-resend-config`,
+            {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${session.access_token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Could not save email API configuration.");
+        }
+
+        resendApiKey.value = "";
+        setResendConfigMessage("Email API configuration saved successfully.");
+        showToast("Email API configuration saved.");
+        setTimeout(closeResendConfig, 700);
+    }
+    catch (error) {
+        console.error("Save Resend configuration error:", error);
+        setResendConfigMessage(
+            error.message || "Could not save email API configuration.",
+            true
+        );
+    }
+    finally {
+        saveResendConfigButton.disabled = false;
+        saveResendConfigButton.textContent = "SAVE EMAIL API";
+    }
+});
+
+closeResendConfigButton.addEventListener("click", closeResendConfig);
+cancelResendConfigButton.addEventListener("click", closeResendConfig);
+resendConfigModal.addEventListener("click", event => {
+    if (event.target === resendConfigModal) closeResendConfig();
+});
+
+
+/* =========================================================
+   CHANGE LICENSE PRICE
+========================================================= */
+
+async function changeLicensePrice(
+    id,
+    currentPrice
+) {
+
+    const newPriceInput =
+        prompt(
+            "Enter the new monthly price in KES:",
+            currentPrice
+        );
+
+
+    if (
+        newPriceInput === null
+    ) {
+
+        return;
+
+    }
+
+
+    const cleaned =
+        String(
+            newPriceInput
+        )
+        .trim()
+        .replace(/,/g, "");
+
+
+    const newPrice =
+        Number(cleaned);
+
+
+    if (
+        !Number.isFinite(newPrice) ||
+        newPrice < 0
+    ) {
+
+        showToast(
+            "Enter a valid price."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const {
+            error
+        } =
+            await supabaseClient
+                .from("licenses")
+                .update({
+                    monthly_price:
+                        newPrice
+                })
+                .eq(
+                    "id",
+                    id
+                );
+
+
+        if (error) {
+            throw error;
+        }
+
+
+        /*
+         * Update local data immediately.
+         */
+
+        window.licenseData =
+            (
+                window.licenseData || []
+            )
+            .map(
+                license => {
+
+                    if (
+                        license.id === id
+                    ) {
+
+                        return {
+                            ...license,
+
+                            monthly_price:
+                                newPrice
+                        };
+
+                    }
+
+                    return license;
+
+                }
+            );
+
+
+        /*
+         * Immediately update dashboard.
+         */
+
+        renderLicenses();
+
+
+        showToast(
+            "Price changed to KES " +
+            newPrice.toLocaleString()
+        );
+
+
+        /*
+         * Silent confirmation.
+         */
+
+        await loadLicenses(false);
+
+    }
+    catch (error) {
+
+        console.error(
+            "Change price error:",
+            error
+        );
+
+        showToast(
+            error.message ||
+            "Could not change license price."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   BLOCK / ACTIVATE
+========================================================= */
+
+async function toggleLicense(
+    id,
+    currentStatus
+) {
+
+    if (
+        currentStatus === "EXPIRED"
+    ) {
+
+        return;
+
+    }
+
+
+    const newStatus =
+        currentStatus === "BLOCKED"
+            ? "ACTIVE"
+            : "BLOCKED";
+
+
+    const confirmation =
+        confirm(
+            newStatus === "BLOCKED"
+                ? "Block this license?"
+                : "Activate this license?"
+        );
+
+
+    if (!confirmation) {
+        return;
+    }
+
+
+    try {
+
+        const {
+            error
+        } =
+            await supabaseClient
+                .from("licenses")
+                .update({
+                    status:
+                        newStatus
+                })
+                .eq(
+                    "id",
+                    id
+                );
+
+
+        if (error) {
+            throw error;
+        }
+
+
+        /*
+         * Update locally immediately.
+         */
+
+        window.licenseData =
+            (
+                window.licenseData || []
+            )
+            .map(
+                license => {
+
+                    if (
+                        license.id === id
+                    ) {
+
+                        return {
+                            ...license,
+
+                            status:
+                                newStatus
+                        };
+
+                    }
+
+                    return license;
+
+                }
+            );
+
+
+        renderLicenses();
+
+
+        showToast(
+            newStatus === "BLOCKED"
+                ? "License blocked."
+                : "License activated."
+        );
+
+
+        await loadLicenses(false);
+
+    }
+    catch (error) {
+
+        console.error(
+            "Update license error:",
+            error
+        );
+
+        showToast(
+            error.message ||
+            "Could not update license."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   PAYMENT HISTORY
+========================================================= */
+
+async function openPaymentHistory(
+    licenseId
+) {
+
+    const license =
+        (
+            window.licenseData ||
+            []
+        )
+        .find(
+            item =>
+                String(item.id) ===
+                String(licenseId)
+        );
+
+
+    paymentHistoryTitle.textContent =
+        "Payment History";
+
+
+    paymentHistoryBusiness.textContent =
+        license
+            ? (
+                String(
+                    license.business_name || ""
+                ) +
+                " · " +
+                String(
+                    license.license_key || ""
+                )
+            )
+            : String(licenseId);
+
+
+    paymentHistoryContent.innerHTML = `
+        <div class="empty-state">
+            Reading subscription_payments...
+        </div>
+    `;
+
+
+    paymentHistoryModal.style.display =
+        "flex";
+
+
+    paymentHistoryModal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+
+    try {
+
+        const {
+            data,
+            error
+        } =
+            await supabaseClient
+                .from("subscription_payments")
+                .select("*")
+                .eq(
+                    "license_id",
+                    licenseId
+                )
+                .eq(
+                    "status",
+                    "SUCCESS"
+                )
+                .order(
+                    "paid_at",
+                    {
+                        ascending: false
+                    }
+                );
+
+
+        if (error) {
+            throw error;
+        }
+
+
+        if (
+            !data ||
+            data.length === 0
+        ) {
+
+            paymentHistoryContent.innerHTML = `
+                <div class="empty-state">
+                    No successful payment records
+                    were found for this license.
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        paymentHistoryContent.innerHTML = `
+
+            <div style="overflow-x:auto;">
+
+                <table
+                    class="payment-history-table"
+                >
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Paid At
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Phone
+                            </th>
+
+                            <th>
+                                M-Pesa Receipt
+                            </th>
+
+                            <th>
+                                Checkout Request
+                            </th>
+
+                            <th>
+                                Account Reference
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        ${
+                            data
+                                .map(
+                                    payment => `
+                                        <tr>
+
+                                            <td>
+                                                ${formatDate(
+                                                    payment.paid_at
+                                                )}
+                                            </td>
+
+                                            <td>
+                                                <strong>
+                                                    KES ${
+                                                        Number(
+                                                            payment.amount || 0
+                                                        ).toLocaleString()
+                                                    }
+                                                </strong>
+                                            </td>
+
+                                            <td>
+                                                ${statusBadge(
+                                                    String(
+                                                        payment.status ||
+                                                        ""
+                                                    ).toUpperCase()
+                                                )}
+                                            </td>
+
+                                            <td>
+                                                ${
+                                                    payment.phone_number
+                                                        ? escapeHtml(
+                                                            payment.phone_number
+                                                        )
+                                                        : "—"
+                                                }
+                                            </td>
+
+                                            <td>
+                                                ${
+                                                    payment.mpesa_receipt
+                                                        ? escapeHtml(
+                                                            payment.mpesa_receipt
+                                                        )
+                                                        : "—"
+                                                }
+                                            </td>
+
+                                            <td>
+                                                ${
+                                                    payment.checkout_request_id
+                                                        ? escapeHtml(
+                                                            payment.checkout_request_id
+                                                        )
+                                                        : "—"
+                                                }
+                                            </td>
+
+                                            <td>
+                                                ${
+                                                    payment.account_reference
+                                                        ? escapeHtml(
+                                                            payment.account_reference
+                                                        )
+                                                        : "—"
+                                                }
+                                            </td>
+
+                                        </tr>
+                                    `
+                                )
+                                .join("")
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        `;
+
+    }
+    catch (error) {
+
+        console.error(
+            "Payment history error:",
+            error
+        );
+
+
+        paymentHistoryContent.innerHTML = `
+
+            <div class="payment-history-error">
+
+                Could not read subscription_payments.
+
+                ${escapeHtml(
+                    error.message ||
+                    String(error)
+                )}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+function closePaymentHistory() {
+
+    paymentHistoryModal.style.display =
+        "none";
+
+    paymentHistoryModal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+}
+
+
+closePaymentHistoryButton.addEventListener(
+    "click",
+    closePaymentHistory
+);
+
+
+paymentHistoryModal.addEventListener(
+    "click",
+    event => {
+
+        if (
+            event.target ===
+            paymentHistoryModal
+        ) {
+
+            closePaymentHistory();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+
+}
+
+
+/* =========================================================
+   COPY LICENSE
+========================================================= */
+
+copyLicenseButton.addEventListener(
+    "click",
+    async () => {
+
+        const value =
+            generatedLicense.textContent
+                .trim();
+
+
+        if (!value) {
+            return;
+        }
+
+
+        try {
+
+            if (
+                navigator.clipboard &&
+                window.isSecureContext
+            ) {
+
+                await navigator.clipboard
+                    .writeText(value);
+
+            }
+            else {
+
+                const temporary =
+                    document.createElement(
+                        "textarea"
+                    );
+
+                temporary.value = value;
+
+                temporary.style.position =
+                    "fixed";
+
+                temporary.style.opacity =
+                    "0";
+
+                document.body.appendChild(
+                    temporary
+                );
+
+                temporary.focus();
+
+                temporary.select();
+
+                document.execCommand(
+                    "copy"
+                );
+
+                temporary.remove();
+
+            }
+
+
+            showToast(
+                "License copied."
+            );
+
+        }
+        catch (error) {
+
+            console.error(
+                "Copy error:",
+                error
+            );
+
+            showToast(
+                "Could not copy license."
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+searchInput.addEventListener(
+    "input",
+    renderLicenses
+);
+
+
+/* =========================================================
+   TABLE ACTION LISTENER
+========================================================= */
+
+document.addEventListener(
+    "click",
+    event => {
+
+        const paymentButton =
+            event.target.closest(
+                ".payment-history-button"
+            );
+
+
+        if (paymentButton) {
+
+            const id =
+                paymentButton.dataset
+                    .paymentLicenseId;
+
+            if (id) {
+
+                openPaymentHistory(id);
+
+            }
+
+            return;
+
+        }
+
+
+        const resendButton =
+            event.target.closest(
+                ".resend-config-button"
+            );
+
+        if (resendButton) {
+            openResendConfig(
+                resendButton.dataset.resendLicenseId,
+                resendButton.dataset.resendBusinessName,
+                resendButton.dataset.resendBusinessEmail
+            );
+            return;
+        }
+
+
+        const actionButton =
+            event.target.closest(
+                ".action-button"
+            );
+
+
+        if (actionButton) {
+
+            const id =
+                actionButton.dataset
+                    .actionLicenseId;
+
+            const status =
+                actionButton.dataset
+                    .actionStatus;
+
+            if (
+                id &&
+                status
+            ) {
+
+                toggleLicense(
+                    id,
+                    status
+                );
+
+            }
+
+            return;
+
+        }
+
+
+        const mpesaButton =
+            event.target.closest(
+                ".mpesa-config-button"
+            );
+
+
+        if (mpesaButton) {
+
+            openMpesaConfig(
+                mpesaButton.dataset.mpesaLicenseId,
+                mpesaButton.dataset.mpesaBusinessName
+            );
+
+            return;
+
+        }
+
+
+        const priceButton =
+            event.target.closest(
+                ".change-price-button"
+            );
+
+
+        if (priceButton) {
+
+            const id =
+                priceButton.dataset
+                    .priceLicenseId;
+
+            const currentPrice =
+                Number(
+                    priceButton.dataset
+                        .currentPrice
+                ) || 0;
+
+            if (id) {
+
+                changeLicensePrice(
+                    id,
+                    currentPrice
+                );
+
+            }
+
+            return;
+
+        }
+
+
+        const deleteButton =
+            event.target.closest(
+                ".delete-license-button"
+            );
+
+
+        if (deleteButton) {
+
+            deleteLicense(
+                deleteButton
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   DELETE WHOLE LICENSE
+========================================================= */
+
+async function deleteLicense(button) {
+
+    const licenseId =
+        button.dataset.licenseId;
+
+    const licenseKey =
+        button.dataset.licenseKey;
+
+
+    if (
+        !licenseId ||
+        !licenseKey
+    ) {
+
+        showToast(
+            "Invalid license."
+        );
+
+        return;
+    }
+
+
+    const confirmed =
+        confirm(
+            "Delete this entire activation license?\n\n" +
+            "Activation key: " +
+            licenseKey +
+            "\n\n" +
+            "This will permanently delete the license " +
+            "and its device/payment records.\n\n" +
+            "This cannot be undone."
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    const confirmation =
+        prompt(
+            "Enter the activation key exactly to confirm deletion:\n\n" +
+            licenseKey
+        );
+
+
+    if (
+        confirmation !==
+        licenseKey
+    ) {
+
+        showToast(
+            "License deletion cancelled."
+        );
+
+        return;
+    }
+
+
+    button.disabled = true;
+
+    const originalText =
+        button.textContent;
+
+    button.textContent =
+        "DELETING...";
+
+
+    try {
+
+        /* =================================================
+           1. DELETE SUBSCRIPTION PAYMENTS
+        ================================================= */
+
+        const paymentResult =
+            await supabaseClient
+                .from("subscription_payments")
+                .delete()
+                .eq(
+                    "license_id",
+                    licenseId
+                );
+
+
+        if (
+            paymentResult.error
+        ) {
+
+            throw paymentResult.error;
+
+        }
+
+
+        /* =================================================
+           2. DELETE M-PESA TRANSACTIONS
+           
+           IMPORTANT:
+           mpesa_transactions has a foreign key
+           pointing to licenses.
+        ================================================= */
+
+        const mpesaResult =
+            await supabaseClient
+                .from("mpesa_transactions")
+                .delete()
+                .eq(
+                    "license_id",
+                    licenseId
+                );
+
+
+        if (
+            mpesaResult.error
+        ) {
+
+            throw mpesaResult.error;
+
+        }
+
+
+        /* =================================================
+           3. DELETE LICENSE DEVICES
+        ================================================= */
+
+        const deviceResult =
+            await supabaseClient
+                .from("license_devices")
+                .delete()
+                .eq(
+                    "license_id",
+                    licenseId
+                );
+
+
+        if (
+            deviceResult.error
+        ) {
+
+            throw deviceResult.error;
+
+        }
+
+
+        /* =================================================
+           4. DELETE THE LICENSE
+        ================================================= */
+
+        const licenseResult =
+            await supabaseClient
+                .from("licenses")
+                .delete()
+                .eq(
+                    "id",
+                    licenseId
+                );
+
+
+        if (
+            licenseResult.error
+        ) {
+
+            throw licenseResult.error;
+
+        }
+
+
+        /* =================================================
+           5. REMOVE FROM LOCAL UI
+        ================================================= */
+
+        window.licenseData =
+            (
+                window.licenseData ||
+                []
+            )
+            .filter(
+                license =>
+                    String(license.id) !==
+                    String(licenseId)
+            );
+
+
+        renderLicenses();
+
+
+        showToast(
+            "License deleted successfully."
+        );
+
+
+        /* =================================================
+           6. REFRESH FROM DATABASE
+        ================================================= */
+
+        await loadLicenses(false);
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Delete license error:",
+            error
+        );
+
+
+        showToast(
+            error.message ||
+            "Could not delete license."
+        );
+
+    }
+
+    finally {
+
+        button.disabled =
+            false;
+
+        button.textContent =
+            originalText;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   DATE FORMAT
+========================================================= */
+
+function formatDate(
+    value
+) {
+
+    if (!value) {
+        return "—";
+    }
+
+
+    const date =
+        new Date(value);
+
+
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
+
+        return "—";
+
+    }
+
+
+    const datePart =
+        date.toLocaleDateString(
+            "en-KE",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+
+    const timePart =
+        date.toLocaleTimeString(
+            "en-KE",
+            {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            }
+        );
+
+
+    return (
+        `${escapeHtml(datePart)}<br>` +
+        `<small>${escapeHtml(timePart)}</small>`
+    );
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(
+    message
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3000
+        );
+
+}
+
+
+/* =========================================================
+   REALTIME REFRESH
+========================================================= */
+
+function scheduleRealtimeRefresh() {
+
+    clearTimeout(
+        realtimeRefreshTimer
+    );
+
+
+    realtimeRefreshTimer =
+        setTimeout(
+            async () => {
+
+                if (
+                    realtimeRefreshInProgress ||
+                    !app.classList.contains(
+                        "visible"
+                    )
+                ) {
+
+                    return;
+
+                }
+
+
+                realtimeRefreshInProgress =
+                    true;
+
+
+                try {
+
+                    await loadLicenses(
+                        false
+                    );
+
+                }
+                catch (error) {
+
+                    console.error(
+                        "Realtime refresh failed:",
+                        error
+                    );
+
+                }
+                finally {
+
+                    realtimeRefreshInProgress =
+                        false;
+
+                }
+
+            },
+            250
+        );
+
+}
+
+
+/* =========================================================
+   START REALTIME
+========================================================= */
+
+function startManagerRealtime() {
+
+    if (
+        managerRealtimeChannel
+    ) {
+
+        return;
+
+    }
+
+
+    managerRealtimeChannel =
+        supabaseClient
+            .channel(
+                "manager-live-updates"
+            )
+
+            .on(
+                "postgres_changes",
+                {
+                    event: "*",
+                    schema: "public",
+                    table: "licenses"
+                },
+                payload => {
+
+                    console.log(
+                        "Realtime license change:",
+                        payload.eventType
+                    );
+
+                    scheduleRealtimeRefresh();
+
+                }
+            )
+
+            .on(
+                "postgres_changes",
+                {
+                    event: "*",
+                    schema: "public",
+                    table: "subscription_payments"
+                },
+                payload => {
+
+                    console.log(
+                        "Realtime payment change:",
+                        payload.eventType
+                    );
+
+                    scheduleRealtimeRefresh();
+
+                }
+            )
+
+            .subscribe(
+                status => {
+
+                    console.log(
+                        "Manager Realtime status:",
+                        status
+                    );
+
+                }
+            );
+
+}
+
+
+/* =========================================================
+   STOP REALTIME
+========================================================= */
+
+async function stopManagerRealtime() {
+
+    if (
+        !managerRealtimeChannel
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        await supabaseClient.removeChannel(
+            managerRealtimeChannel
+        );
+
+    }
+    catch (error) {
+
+        console.error(
+            "Could not stop realtime:",
+            error
+        );
+
+    }
+    finally {
+
+        managerRealtimeChannel =
+            null;
+
+    }
+
+}
+
+
+/* =========================================================
+   REAL-TIME EXPIRY CLOCK
+========================================================= */
+
+setInterval(
+    () => {
+
+        if (
+            app.classList.contains(
+                "visible"
+            ) &&
+            Array.isArray(
+                window.licenseData
+            )
+        ) {
+
+            /*
+             * This recalculates ACTIVE -> EXPIRED
+             * purely from the browser clock.
+             */
+
+            renderLicenses();
+
+        }
+
+    },
+    1000
+);
+
+
+/* =========================================================
+   ESC KEY
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            if (
+                paymentHistoryModal.style.display ===
+                "flex"
+            ) {
+
+                closePaymentHistory();
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   STARTUP
+========================================================= */
+
+(async function initialize() {
+
+    try {
+
+        const {
+            data,
+            error
+        } =
+            await supabaseClient
+                .auth
+                .getSession();
+
+
+        if (error) {
+
+            console.error(
+                "Session error:",
+                error
+            );
+
+            showLogin();
+
+            return;
+
+        }
+
+
+        if (
+            data &&
+            data.session
+        ) {
+
+            await showApp();
+
+        }
+        else {
+
+            showLogin();
+
+        }
+
+    }
+    catch (error) {
+
+        console.error(
+            "Initialization error:",
+            error
+        );
+
+        showLogin();
+
+    }
+
+})();
+
+</script>
+
+</body>
+
+</html>
